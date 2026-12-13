@@ -2,5 +2,8 @@
 import Target
 import HetyeiTarget.Bridge
 
-theorem wishpool_solution : wishpool_target_prop :=
-  HetyeiTarget.threshold
+theorem wishpool_solution : wishpool_target_prop := by
+  unfold wishpool_target_prop
+  intro n hn
+  simp only [HetyeiTarget.count_eq]
+  exact Hetyei.flatBernoulli_sharp_threshold.1 n hn

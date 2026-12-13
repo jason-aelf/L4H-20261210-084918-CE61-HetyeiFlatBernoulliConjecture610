@@ -1,5 +1,4 @@
 import Target
-import Batteries.Tactic.OpenPrivate
 import D5.S3.Combinatorics.Games.HetyeiFlatBernoulli.Threshold
 
 open private flatBernoulliKernel flatBernoulliKernel.eq_def flatBernoulliKernelCount from Target
@@ -23,15 +22,9 @@ private theorem losing_iff_kernel (n : ℕ) (u : (i : Fin n) → Fin (i.val + 1)
         simpa [Hetyei.digit, hm.2.1, j.isLt] using hm.2.2 j.val hj j.isLt
       exact h ⟨m, hm.2.1⟩ hm.1 hcmp ((ih m hm.2.1 _).mp hlose)
 
-private theorem count_eq (n : ℕ) : flatBernoulliKernelCount n = Hetyei.kappa n := by
+theorem count_eq (n : ℕ) : flatBernoulliKernelCount n = Hetyei.kappa n := by
   classical
   rw [Hetyei.kappa, ← Nat.card_eq_fintype_card]
   exact Nat.card_congr (Equiv.subtypeEquivRight fun u => (losing_iff_kernel n u).symm)
-
-theorem threshold : wishpool_target_prop := by
-  unfold wishpool_target_prop
-  intro n hn
-  rw [count_eq, count_eq]
-  exact Hetyei.flatBernoulli_sharp_threshold.1 n hn
 
 end HetyeiTarget
